@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>AI EcoQuest</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <h2>AI EcoQuest</h2>
+  <ul>
+    <li onclick="showSection('home')">Главная</li>
+    <li onclick="showSection('forest')">Лес</li>
+    <li onclick="showSection('ocean')">Океан</li>
+    <li onclick="showSection('city')">Город</li>
+    <li onclick="showSection('about')">О проекте</li>
+  </ul>
+</nav>
+
+<section id="home" class="active">
+  <h1>AI EcoQuest 🌱</h1>
+  <button onclick="showSection('forest')" class="btn">Начать</button>
+</section>
+
+<!-- ЛЕС -->
+<section id="forest">
+  <h2>🌲 Лес — Легкие планеты</h2>
+
+  <p><b>Введение:</b> Леса — это огромная живая сеть 🌳. Они охлаждают Землю и дают кислород.</p>
+
+  <ul>
+    <li>🌳 Деревья общаются через корни</li>
+    <li>🐾 80% животных живут в лесах</li>
+    <li>🌍 Одно дерево = кислород для 2 человек</li>
+  </ul>
+
+  <video controls>
+    <source src="Videos/forest.mp4">
+  </video>
+
+  <button onclick="openChat()" class="btn">Спросить AI</button>
+  <button onclick="startQuiz('forest')" class="btn">Пройти квиз</button>
+</section>
+
+<!-- ОКЕАН -->
+<section id="ocean">
+  <h2>🌊 Океан — Сердце Земли</h2>
+
+  <p><b>Введение:</b> Океан даёт более 50% кислорода 💙</p>
+
+  <ul>
+    <li>🐬 Планктон делает кислород</li>
+    <li>🥤 Пластик = главная проблема</li>
+    <li>🐠 Рифы — дом для 25% морской жизни</li>
+  </ul>
+
+  <video controls>
+    <source src="Videos/ocean.mp4">
+  </video>
+
+  <button onclick="openChat()" class="btn">Спросить AI</button>
+  <button onclick="startQuiz('ocean')" class="btn">Пройти квиз</button>
+</section>
+
+<!-- ГОРОД -->
+<section id="city">
+  <h2>🏙️ Город будущего</h2>
+
+  <p><b>Введение:</b> Города потребляют 75% ресурсов 🌆</p>
+
+  <ul>
+    <li>💡 LED экономят энергию</li>
+    <li>♻️ Сортировка = переработка</li>
+    <li>🚲 Велосипед = чистый транспорт</li>
+  </ul>
+
+  <video controls>
+    <source src="Videos/city.mp4">
+  </video>
+
+  <button onclick="openChat()" class="btn">Спросить AI</button>
+  <button onclick="startQuiz('city')" class="btn">Пройти квиз</button>
+</section>
+
+<!-- КВИЗ -->
+<section id="quiz">
+  <div class="quiz">
+    <div id="quiz-container"></div>
+    <button onclick="nextQuestion()" class="btn">Далее</button>
+    <p id="result"></p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about">
+    <h2>🌍 О проекте AI EcoQuest</h2>
+
+    <p>
+      AI EcoQuest — это интерактивный образовательный проект,
+      который помогает изучать экологию через технологии,
+      видео и игровые элементы.
+    </p>
+
+    <h3>🧠 Использованные промпты</h3>
+    <ul>
+      <li>Создание структуры сайта (HTML, CSS, JS)</li>
+      <li>Разработка квиза и логики</li>
+      <li>Создание чат-бота</li>
+      <li>Генерация образовательного контента (лес, океан, город)</li>
+      <li>Создание сценариев видео</li>
+      <li>Улучшение дизайна и UX</li>
+    </ul>
+
+    <h3>🤖 ИИ инструменты</h3>
+    <ul>
+      <li><a href="https://chatgpt.com/share/69ed2a2e-a810-83ea-b526-6685a6a8a23a" target="_blank">ChatGPT</a></li>
+      <li><a href="https://grok.com/share/c2hhcmQtMw_6f77ea13-8856-4852-ae3f-55002e0c8740" target="_blank">Grok</a></li>
+      <li><a href="https://gemini.google.com/share/61cb4de01ada" target="_blank">Gemini</a></li>
+      <li><a href="https://kling.ai/app/video/new?ac=7" target="_blank">Kling.ai</a></li>
+    </ul>
+
+    <h3>🚀 Итог</h3>
+    <p>
+      Проект объединяет обучение, технологии и интерактив.
+      Он показывает, как каждый человек может внести вклад
+      в защиту природы 🌱
+    </p>
+  </div>
+</section>
+
+<!-- ЧАТ -->
+<div class="modal" id="chatModal">
+  <div class="modal-content">
+    <h3>AI EcoBot 🤖</h3>
+    <div id="chatBox" class="chat-box"></div>
+    <input id="userInput" placeholder="Ваш вопрос...">
+    <button onclick="sendMessage()">Отправить</button>
+    <button onclick="closeChat()">Закрыть</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
